@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Does Nature Make Colors and Patterns?</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-tint: #f2efe9;
+      --ink: #181816;
+      --ink-muted: #525049;
+      --border: #181816;
+      --border-soft: #d6d1c7;
+      --accent: #1d5b3f;
+      --accent-hover: #14422d;
+      --accent-bg: #e7f3ed;
+      --p1: #1b4b9c;
+      --p2: #9f1d54;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 52px 20px 100px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Opening Essay Header */
+    .intro {
+      padding-bottom: 32px;
+      margin-bottom: 44px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .intro h1 {
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      margin-bottom: 14px;
+    }
+
+    .intro p {
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      max-width: 640px;
+    }
+
+    /* Progressive Stations */
+    .station {
+      margin-bottom: 64px;
+      padding-bottom: 52px;
+      border-bottom: 2px solid var(--border);
+      animation: fadeSlide 0.3s ease-out;
+    }
+
+    .station.locked {
+      display: none;
+    }
+
+    .station:last-of-type {
+      border-bottom: none;
+      margin-bottom: 20px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .station-head {
+      margin-bottom: 20px;
+    }
+
+    .station-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      margin-bottom: 10px;
+    }
+
+    .station-head p {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Tactile Workbench Box */
+    .workbench {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      margin: 22px 0;
+      box-shadow: 4px 4px 0px var(--border);
+    }
+
+    /* Discovery Check Bar */
+    .check-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      background: var(--surface-tint);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .check-bar.solved {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+    }
+
+    .check-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .check-bar.solved .check-status {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-tint);
+    }
+
+    .btn:active {
+      transform: translate(1px, 1px);
+    }
+
+    .btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-continue {
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0px var(--border);
+      padding: 12px 22px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .btn-continue:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Insight Reveal & Continue Footer */
+    .reveal-area {
+      display: none;
+      margin-top: 22px;
+      animation: fadeSlide 0.3s ease-out;
+    }
+
+    .reveal-area.visible {
+      display: block;
+    }
+
+    .insight-note {
+      padding: 16px 18px;
+      background: var(--surface-tint);
+      border-left: 4px solid var(--accent);
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    /* Sliders */
+    .slider-block {
+      margin-bottom: 16px;
+    }
+
+    .slider-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--surface-tint);
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      background: var(--ink);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px var(--border);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      background: var(--ink);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px var(--border);
+      cursor: pointer;
+    }
+
+    /* STATION 1: LIGHT VS PAINT */
+    .mode-switch {
+      display: inline-flex;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .mode-switch button {
+      border: none;
+      border-right: 2px solid var(--border);
+      padding: 8px 18px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .mode-switch button:last-child {
+      border-right: none;
+    }
+
+    .mode-switch button.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .mode-desc {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .color-layout {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 620px) {
+      .color-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .swatch {
+      width: 100%;
+      height: 175px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      transition: background-color 0.06s linear;
+    }
+
+    .rgb-readout {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .wave-breakdown {
+      margin-top: 14px;
+      padding: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .wave-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .wave-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+    }
+
+    .wave-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .wave-lbl {
+      width: 16px;
+      font-weight: 700;
+    }
+
+    .wave-track {
+      flex: 1;
+      height: 10px;
+      background: #e5e2dc;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .wave-fill {
+      height: 100%;
+      transition: width 0.06s linear;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--border-soft);
+    }
+
+    .chip-btn {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-tint);
+    }
+
+    /* STATION 2: TURING PATTERNS */
+    .turing-layout {
+      display: grid;
+      grid-template-columns: 265px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .turing-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    canvas#cv {
+      width: 265px;
+      height: 265px;
+      max-width: 100%;
+      display: block;
+      background: #ee820b;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .canvas-hint {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .turing-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chem-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 16px;
+    }
+
+    .chem-note {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* STATION 3: GENETICS */
+    .genetics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 700px) {
+      .genetics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .person-card {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .person-card.child-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+    }
+
+    .card-header {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .card-header.p1 { color: var(--p1); }
+    .card-header.p2 { color: var(--p2); }
+    .card-header.ch { color: var(--accent); }
+
+    .portrait-box {
+      width: 120px;
+      height: 136px;
+      margin-bottom: 10px;
+    }
+
+    .trait-box {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .trait-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .trait-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .allele-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .allele-opt {
+      padding: 5px 0;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .allele-opt.selected {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .child-traits {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .child-item {
+      font-size: 0.82rem;
+      padding: 7px 9px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .child-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .allele-origin {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .tag-p1 {
+      color: var(--p1);
+      font-weight: 700;
+    }
+
+    .tag-p2 {
+      color: var(--p2);
+      font-weight: 700;
+    }
+
+    /* Closing Box */
+    .closing-reflection {
+      display: none;
+      margin-top: 26px;
+      padding: 24px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 4px 4px 0px var(--border);
+      animation: fadeSlide 0.3s ease-out;
+    }
+
+    .closing-reflection.visible {
+      display: block;
+    }
+
+    .closing-reflection h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .closing-reflection p {
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <!-- OPENING -->
+    <header class="intro">
+      <h1>How Does Nature Make Colors and Patterns?</h1>
+      <p>
+        From iridescent beetle shells to a leopard’s spots and the color of your eyes, living organisms build intricate visual patterns from three simple physical and biological rules. Work through each station to uncover how they operate.
+      </p>
+    </header>
+
+    <!-- STATION 1 -->
+    <section class="station" id="station-1">
+      <div class="station-head">
+        <h2>1. Why does mixing colors give brown?</h2>
+        <p>
+          Nature creates color in two fundamentally opposite ways: by emitting or scattering <strong>light</strong> (like fireflies and bird feathers), or by absorbing light with chemical <strong>pigments</strong> (like leaves and skin).
+        </p>
+      </div>
+
+      <div class="workbench">
+        <div class="check-bar" id="check-1">
+          <span><strong>Discovery Check:</strong> Switch to <em>Paint (Subtractive)</em> and mix Cyan, Magenta, and Yellow above 55% each to create dark brown.</span>
+          <span class="check-status" id="status-1">Unsolved</span>
+        </div>
+
+        <div class="mode-switch">
+          <button type="button" id="btnLight" class="active" onclick="setMode('light')">Light (Additive)</button>
+          <button type="button" id="btnPaint" onclick="setMode('paint')">Paint (Subtractive)</button>
+        </div>
+
+        <p class="mode-desc" id="modeText"></p>
+
+        <div class="color-layout">
+          <div>
+            <div class="swatch" id="swatch"></div>
+            <div class="rgb-readout mono">
+              <span id="values">R:128 G:128 B:128</span>
+              <span id="hexVal">#808080</span>
+            </div>
+
+            <div class="wave-breakdown">
+              <div class="wave-title" id="waveTitle">Reflected / Emitted Light</div>
+              <div class="wave-row">
+                <span class="wave-lbl mono" style="color:#b91c1c;">R</span>
+                <div class="wave-track"><div class="wave-fill" id="barR" style="background:#dc2626;width:50%;"></div></div>
+              </div>
+              <div class="wave-row">
+                <span class="wave-lbl mono" style="color:#15803d;">G</span>
+                <div class="wave-track"><div class="wave-fill" id="barG" style="background:#16a34a;width:50%;"></div></div>
+              </div>
+              <div class="wave-row">
+                <span class="wave-lbl mono" style="color:#1d4ed8;">B</span>
+                <div class="wave-track"><div class="wave-fill" id="barB" style="background:#2563eb;width:50%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="slider-block">
+              <div class="slider-top">
+                <span id="l1">Red light</span>
+                <span class="mono" id="v1">50%</span>
+              </div>
+              <input type="range" id="s1" min="0" max="100" value="50">
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <span id="l2">Green light</span>
+                <span class="mono" id="v2">50%</span>
+              </div>
+              <input type="range" id="s2" min="0" max="100" value="50">
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <span id="l3">Blue light</span>
+                <span class="mono" id="v3">50%</span>
+              </div>
+              <input type="range" id="s3" min="0" max="100" value="50">
+            </div>
+
+            <div class="preset-row" id="colorPresets"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-area" id="reveal-1">
+        <div class="insight-note">
+          <strong>Pigment Absorption Explained:</strong> Unlike beams of light that add energy together to make white, pigments work like sponges that trap specific wavelengths. Cyan absorbs red, magenta absorbs green, and yellow absorbs blue—when you mix all three, almost no light reflects back to your eyes, leaving muddy brown.
+        </div>
+        <button type="button" class="btn btn-continue" onclick="unlockStation(2)">
+          Continue to Part 2 →
+        </button>
+      </div>
+    </section>
+
+    <!-- STATION 2 -->
+    <section class="station locked" id="station-2">
+      <div class="station-head">
+        <h2>2. How does a leopard get its spots?</h2>
+        <p>
+          Animal coats aren’t painted pixel-by-pixel by DNA. Instead, two invisible chemicals diffuse across embryonic skin at different speeds—an activator that produces dark pigment, and an inhibitor that blocks it.
+        </p>
+      </div>
+
+      <div class="workbench">
+        <div class="check-bar" id="check-2">
+          <span><strong>Discovery Check:</strong> Switch between <em>Leopard Spots</em> and <em>Zebra/Tiger Stripes</em> (or paint directly on the patch) to see how reaction rates reshape the pattern.</span>
+          <span class="check-status" id="status-2">Unsolved</span>
+        </div>
+
+        <div class="turing-layout">
+          <div>
+            <canvas id="cv" width="150" height="150"></canvas>
+            <div class="canvas-hint">Click and drag across the patch to seed fresh chemicals.</div>
+          </div>
+
+          <div>
+            <div class="turing-controls">
+              <button type="button" class="btn active" id="btnSpots" onclick="setPattern('spots')">Leopard Spots</button>
+              <button type="button" class="btn" id="btnStripes" onclick="setPattern('stripes')">Zebra/Tiger Stripes</button>
+              <button type="button" class="btn" id="btnClear" onclick="resetSim(true)">Clear &amp; Reseed</button>
+            </div>
+
+            <div class="chem-card">
+              <div class="slider-block">
+                <div class="slider-top">
+                  <span>Feed rate (f)</span>
+                  <span class="mono" id="fv">0.035</span>
+                </div>
+                <input type="range" id="fs" min="0.015" max="0.065" step="0.001" value="0.035">
+                <div class="chem-note">Rate at which fresh activator chemical is added to the skin.</div>
+              </div>
+
+              <div class="slider-block">
+                <div class="slider-top">
+                  <span>Kill rate (k)</span>
+                  <span class="mono" id="kv">0.065</span>
+                </div>
+                <input type="range" id="ks" min="0.045" max="0.068" step="0.001" value="0.065">
+                <div class="chem-note">Rate at which the inhibitor decays before spreading outward.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-area" id="reveal-2">
+        <div class="insight-note">
+          <strong>Turing’s 1952 Morphogenesis Discovery:</strong> Mathematician Alan Turing proved that simple reaction-diffusion chemistry can spontaneously break symmetry in uniform tissue. Nudging the feed and kill rates by just a few thousandths transforms isolated spots into connected stripes.
+        </div>
+        <button type="button" class="btn btn-continue" onclick="unlockStation(3)">
+          Continue to Part 3 →
+        </button>
+      </div>
+    </section>
+
+    <!-- STATION 3 -->
+    <section class="station locked" id="station-3">
+      <div class="station-head">
+        <h2>3. Why do kids look like their parents?</h2>
+        <p>
+          Every organism carries two gene copies (alleles) per trait and passes <strong>one at random</strong> to each offspring. Capital letters are <strong>dominant</strong>—inheriting just one dominant allele masks the recessive trait.
+        </p>
+      </div>
+
+      <div class="workbench">
+        <div class="check-bar" id="check-3">
+          <span><strong>Discovery Check:</strong> Click <em>Generate Child</em> at least 3 times with the same parents to observe genetic variation across siblings.</span>
+          <span class="check-status" id="status-3">0 / 3 generated</span>
+        </div>
+
+        <div class="genetics-grid">
+          <div class="person-card">
+            <div class="card-header p1">Parent 1</div>
+            <div class="portrait-box" id="p1face"></div>
+            <div id="p1controls" style="width:100%;"></div>
+          </div>
+
+          <div class="person-card">
+            <div class="card-header p2">Parent 2</div>
+            <div class="portrait-box" id="p2face"></div>
+            <div id="p2controls" style="width:100%;"></div>
+          </div>
+
+          <div class="person-card child-card">
+            <div class="card-header ch">Child</div>
+            <div class="portrait-box" id="cface"></div>
+            <div class="child-traits" id="cinfo"></div>
+            <button type="button" class="btn btn-continue" style="width:100%; padding:10px;" onclick="generateChild(true)">
+              Generate Child
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing-reflection" id="closing-box">
+        <h3>Physics, Chemistry, and Heredity</h3>
+        <p>
+          Two brown-eyed parents (<span class="mono">Bb</span>) can each quietly pass along a recessive <span class="mono">b</span> allele, producing a blue-eyed child (<span class="mono">bb</span>) on a roll of the genetic dice. Together with light waves and reaction-diffusion chemistry, simple local rules generate the endless diversity of the natural world.
+        </p>
+        <button type="button" class="btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+          Back to top ↑
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       STATE & DISCOVERY CHECKS
+       ===================================================================== */
+    const state = {
+      s1Solved: false,
+      s2SpotsSeen: true,
+      s2StripesSeen: false,
+      s2Painted: false,
+      s2Solved: false,
+      s3Children: 0
+    };
+
+    function checkStation1(v1, v2, v3) {
+      if (state.s1Solved) return;
+      if (mode === 'paint' && v1 > 55 && v2 > 55 && v3 > 55) {
+        state.s1Solved = true;
+        document.getElementById('check-1').classList.add('solved');
+        document.getElementById('status-1').textContent = 'Solved';
+        document.getElementById('reveal-1').classList.add('visible');
+      }
+    }
+
+    function checkStation2() {
+      if (state.s2Solved) return;
+      if ((state.s2SpotsSeen && state.s2StripesSeen) || state.s2Painted) {
+        state.s2Solved = true;
+        document.getElementById('check-2').classList.add('solved');
+        document.getElementById('status-2').textContent = 'Solved';
+        document.getElementById('reveal-2').classList.add('visible');
+      }
+    }
+
+    function checkStation3() {
+      const status = document.getElementById('status-3');
+      if (state.s3Children >= 3) {
+        document.getElementById('check-3').classList.add('solved');
+        status.textContent = 'Solved';
+        document.getElementById('closing-box').classList.add('visible');
+      } else {
+        status.textContent = `${state.s3Children} / 3 generated`;
+      }
+    }
+
+    function unlockStation(num) {
+      const el = document.getElementById('station-' + num);
+      if (!el) return;
+      el.classList.remove('locked');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* =====================================================================
+       STATION 1: LIGHT VS PAINT
+       ===================================================================== */
+    let mode = 'light';
+
+    const colorPresets = {
+      light: [
+        { label: 'Red + Green = Yellow', vals: [100, 100, 0] },
+        { label: 'All Lights = White', vals: [100, 100, 100] },
+        { label: 'Zero Light = Black', vals: [0, 0, 0] }
+      ],
+      paint: [
+        { label: 'Cyan + Yellow = Green', vals: [85, 5, 90] },
+        { label: 'Mix All Three = Brown', vals: [62, 74, 85] },
+        { label: 'No Pigment = White', vals: [0, 0, 0] }
+      ]
+    };
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById('btnLight').classList.toggle('active', m === 'light');
+      document.getElementById('btnPaint').classList.toggle('active', m === 'paint');
+
+      if (m === 'light') {
+        document.getElementById('l1').textContent = 'Red light';
+        document.getElementById('l2').textContent = 'Green light';
+        document.getElementById('l3').textContent = 'Blue light';
+        document.getElementById('waveTitle').textContent = 'Emitted Light Wavelengths';
+        document.getElementById('modeText').textContent =
+          'Light adds wavelengths together: raising sliders adds energy, combining all three into pure white.';
+      } else {
+        document.getElementById('l1').textContent = 'Cyan pigment';
+        document.getElementById('l2').textContent = 'Magenta pigment';
+        document.getElementById('l3').textContent = 'Yellow pigment';
+        document.getElementById('waveTitle').textContent = 'Remaining Reflected Light';
+        document.getElementById('modeText').textContent =
+          'Paint subtracts light: each pigment absorbs a wavelength band, so mixing all three traps light and leaves brown.';
+      }
+
+      renderPresets();
+      updateColor();
+    }
+
+    function renderPresets() {
+      const box = document.getElementById('colorPresets');
+      box.innerHTML = '';
+      colorPresets[mode].forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip-btn';
+        btn.textContent = p.label;
+        btn.onclick = () => {
+          document.getElementById('s1').value = p.vals[0];
+          document.getElementById('s2').value = p.vals[1];
+          document.getElementById('s3').value = p.vals[2];
+          updateColor();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function toHex(n) {
+      return Math.round(n).toString(16).padStart(2, '0').toUpperCase();
+    }
+
+    function updateColor() {
+      const v1 = Number(document.getElementById('s1').value);
+      const v2 = Number(document.getElementById('s2').value);
+      const v3 = Number(document.getElementById('s3').value);
+
+      document.getElementById('v1').textContent = v1 + '%';
+      document.getElementById('v2').textContent = v2 + '%';
+      document.getElementById('v3').textContent = v3 + '%';
+
+      const a = v1 / 100;
+      const b = v2 / 100;
+      const c = v3 / 100;
+
+      let r, g, bl;
+      if (mode === 'light') {
+        r = a * 255;
+        g = b * 255;
+        bl = c * 255;
+      } else {
+        r = (1 - a) * 255;
+        g = (1 - b) * 255;
+        bl = (1 - c) * 255;
+      }
+
+      document.getElementById('swatch').style.background =
+        `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(bl)})`;
+      document.getElementById('values').textContent =
+        `R:${Math.round(r)} G:${Math.round(g)} B:${Math.round(bl)}`;
+      document.getElementById('hexVal').textContent =
+        `#${toHex(r)}${toHex(g)}${toHex(bl)}`;
+
+      document.getElementById('barR').style.width = `${(r / 255) * 100}%`;
+      document.getElementById('barG').style.width = `${(g / 255) * 100}%`;
+      document.getElementById('barB').style.width = `${(bl / 255) * 100}%`;
+
+      checkStation1(v1, v2, v3);
+    }
+
+    ['s1', 's2', 's3'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateColor);
+    });
+
+    /* =====================================================================
+       STATION 2: GRAY-SCOTT REACTION-DIFFUSION
+       ===================================================================== */
+    const N = 150;
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    let U, V, U2, V2;
+    let painting = false;
+
+    function seedPatch(cx, cy, radius) {
+      for (let dy = -radius; dy <= radius; dy++) {
+        for (let dx = -radius; dx <= radius; dx++) {
+          if (dx * dx + dy * dy <= radius * radius) {
+            const x = (cx + dx + N) % N;
+            const y = (cy + dy + N) % N;
+            const idx = y * N + x;
+            U[idx] = 0.5;
+            V[idx] = 0.25;
+          }
+        }
+      }
+    }
+
+    function resetSim(userTriggered = false) {
+      U = new Float32Array(N * N).fill(1);
+      V = new Float32Array(N * N).fill(0);
+      U2 = new Float32Array(N * N);
+      V2 = new Float32Array(N * N);
+
+      for (let n = 0; n < 34; n++) {
+        const cx = Math.floor(Math.random() * (N - 8)) + 4;
+        const cy = Math.floor(Math.random() * (N - 8)) + 4;
+        seedPatch(cx, cy, 3);
+      }
+
+      if (userTriggered) {
+        state.s2Painted = true;
+        checkStation2();
+      }
+    }
+
+    function setPattern(type) {
+      document.getElementById('btnSpots').classList.toggle('active', type === 'spots');
+      document.getElementById('btnStripes').classList.toggle('active', type === 'stripes');
+
+      if (type === 'spots') {
+        state.s2SpotsSeen = true;
+        document.getElementById('fs').value = 0.035;
+        document.getElementById('ks').value = 0.065;
+      } else {
+        state.s2StripesSeen = true;
+        document.getElementById('fs').value = 0.029;
+        document.getElementById('ks').value = 0.057;
+      }
+      resetSim(false);
+      checkStation2();
+    }
+
+    function stepSimulation() {
+      const f = parseFloat(document.getElementById('fs').value);
+      const k = parseFloat(document.getElementById('ks').value);
+      document.getElementById('fv').textContent = f.toFixed(3);
+      document.getElementById('kv').textContent = k.toFixed(3);
+
+      const dt = 0.25;
+
+      for (let y = 0; y < N; y++) {
+        const yUp = ((y - 1 + N) % N) * N;
+        const yDn = ((y + 1) % N) * N;
+        const row = y * N;
+
+        for (let x = 0; x < N; x++) {
+          const i = row + x;
+          const l = row + ((x - 1 + N) % N);
+          const r = row + ((x + 1) % N);
+          const u = yUp + x;
+          const d = yDn + x;
+
+          const uVal = U[i];
+          const vVal = V[i];
+          const lapU = U[l] + U[r] + U[u] + U[d] - 4 * uVal;
+          const lapV = V[l] + V[r] + V[u] + V[d] - 4 * vVal;
+          const uvv = uVal * vVal * vVal;
+
+          const nextU = uVal + dt * (0.8 * lapU - uvv + f * (1 - uVal));
+          const nextV = vVal + dt * (0.4 * lapV + uvv - (f + k) * vVal);
+
+          U2[i] = Math.max(0, Math.min(1, Number.isFinite(nextU) ? nextU : 1));
+          V2[i] = Math.max(0, Math.min(1, Number.isFinite(nextV) ? nextV : 0));
+        }
+      }
+      [U, U2] = [U2, U];
+      [V, V2] = [V2, V];
+    }
+
+    function drawSimulation() {
+      const img = ctx.createImageData(N, N);
+      const data = img.data;
+      for (let i = 0; i < N * N; i++) {
+        const rawT = V[i] * 3.1;
+        const t = Number.isFinite(rawT) ? Math.max(0, Math.min(1, rawT)) : 0;
+        const idx = i * 4;
+        data[idx]     = Math.round(238 * (1 - t) + 34 * t);
+        data[idx + 1] = Math.round(178 * (1 - t) + 21 * t);
+        data[idx + 2] = Math.round(66  * (1 - t) + 12 * t);
+        data[idx + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    function handleCanvasSeed(e) {
+      const rect = cv.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = Math.floor(((clientX - rect.left) / rect.width) * N);
+      const y = Math.floor(((clientY - rect.top) / rect.height) * N);
+      seedPatch(x, y, 4);
+      state.s2Painted = true;
+      checkStation2();
+    }
+
+    cv.addEventListener('mousedown', e => { painting = true; handleCanvasSeed(e); });
+    cv.addEventListener('mousemove', e => { if (painting) handleCanvasSeed(e); });
+    window.addEventListener('mouseup', () => { painting = false; });
+
+    cv.addEventListener('touchstart', e => {
+      e.preventDefault();
+      painting = true;
+      handleCanvasSeed(e);
+    }, { passive: false });
+
+    cv.addEventListener('touchmove', e => {
+      e.preventDefault();
+      if (painting) handleCanvasSeed(e);
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => { painting = false; });
+
+    document.getElementById('fs').addEventListener('input', () => {
+      document.getElementById('fv').textContent = parseFloat(document.getElementById('fs').value).toFixed(3);
+      state.s2Painted = true;
+      checkStation2();
+    });
+
+    document.getElementById('ks').addEventListener('input', () => {
+      document.getElementById('kv').textContent = parseFloat(document.getElementById('ks').value).toFixed(3);
+      state.s2Painted = true;
+      checkStation2();
+    });
+
+    function animLoop() {
+      for (let step = 0; step < 8; step++) {
+        stepSimulation();
+      }
+      drawSimulation();
+      requestAnimationFrame(animLoop);
+    }
+
+    /* =====================================================================
+       STATION 3: MENDELIAN INHERITANCE
+       ===================================================================== */
+    const traits = [
+      { id: 'eye',  label: 'Eye color', dom: 'B', options: ['BB', 'Bb', 'bb'], domLabel: 'Brown', recLabel: 'Blue' },
+      { id: 'hair', label: 'Hair color', dom: 'D', options: ['DD', 'Dd', 'dd'], domLabel: 'Dark',  recLabel: 'Blonde' },
+      { id: 'frec', label: 'Freckles',   dom: 'F', options: ['FF', 'Ff', 'ff'], domLabel: 'Yes',   recLabel: 'No' }
+    ];
+
+    const parentGenotypes = {
+      p1: { eye: 'Bb', hair: 'Dd', frec: 'Ff' },
+      p2: { eye: 'Bb', hair: 'dd', frec: 'ff' }
+    };
+
+    function hasDom(geno, dom) {
+      return geno.includes(dom);
+    }
+
+    function renderFaceSVG(g) {
+      const eyeColor = hasDom(g.eye, 'B') ? '#5c3419' : '#2563eb';
+      const hairColor = hasDom(g.hair, 'D') ? '#261810' : '#eab308';
+      const freckles = hasDom(g.frec, 'F')
+        ? `
+          <circle cx="43" cy="84" r="1.7" fill="#9a5b32"/>
+          <circle cx="49" cy="87" r="1.7" fill="#9a5b32"/>
+          <circle cx="53" cy="83" r="1.7" fill="#9a5b32"/>
+          <circle cx="67" cy="83" r="1.7" fill="#9a5b32"/>
+          <circle cx="71" cy="87" r="1.7" fill="#9a5b32"/>
+          <circle cx="77" cy="84" r="1.7" fill="#9a5b32"/>
+        `
+        : '';
+
+      return `
+        <svg width="120" height="136" viewBox="0 0 120 136" aria-hidden="true">
+          <ellipse cx="60" cy="52" rx="46" ry="40" fill="${hairColor}"/>
+          <ellipse cx="60" cy="76" rx="36" ry="44" fill="#f3cba5"/>
+          <path d="M24 62 Q60 14 96 62 Q60 40 24 62Z" fill="${hairColor}"/>
+          <circle cx="45" cy="74" r="6.5" fill="#ffffff"/>
+          <circle cx="75" cy="74" r="6.5" fill="#ffffff"/>
+          <circle cx="45" cy="74" r="3.6" fill="${eyeColor}"/>
+          <circle cx="75" cy="74" r="3.6" fill="${eyeColor}"/>
+          <path d="M48 100 Q60 110 72 100" stroke="#9e3434" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          ${freckles}
+        </svg>
+      `;
+    }
+
+    function renderAlleleControls() {
+      ['p1', 'p2'].forEach(pKey => {
+        const container = document.getElementById(pKey + 'controls');
+        container.innerHTML = '';
+        traits.forEach(t => {
+          const box = document.createElement('div');
+          box.className = 'trait-box';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'trait-label';
+          lbl.textContent = `${t.label} (${t.dom}/${t.dom.toLowerCase()})`;
+          box.appendChild(lbl);
+
+          const row = document.createElement('div');
+          row.className = 'allele-row';
+
+          t.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'allele-opt' + (parentGenotypes[pKey][t.id] === opt ? ' selected' : '');
+            btn.textContent = opt;
+            btn.onclick = () => {
+              parentGenotypes[pKey][t.id] = opt;
+              renderAlleleControls();
+              updateParentFaces();
+              generateChild(false);
+            };
+            row.appendChild(btn);
+          });
+
+          box.appendChild(row);
+          container.appendChild(box);
+        });
+      });
+    }
+
+    function updateParentFaces() {
+      document.getElementById('p1face').innerHTML = renderFaceSVG(parentGenotypes.p1);
+      document.getElementById('p2face').innerHTML = renderFaceSVG(parentGenotypes.p2);
+    }
+
+    function pickOne(geno) {
+      return geno.charAt(Math.random() < 0.5 ? 0 : 1);
+    }
+
+    function generateChild(countsTowardGoal) {
+      const childGeno = {};
+      const cardsHTML = [];
+
+      traits.forEach(t => {
+        const a1 = pickOne(parentGenotypes.p1[t.id]);
+        const a2 = pickOne(parentGenotypes.p2[t.id]);
+        const pair = [a1, a2]
+          .sort((x, y) => (x === t.dom && y !== t.dom ? -1 : y === t.dom && x !== t.dom ? 1 : 0))
+          .join('');
+        childGeno[t.id] = pair;
+        const pheno = hasDom(pair, t.dom) ? t.domLabel : t.recLabel;
+
+        cardsHTML.push(`
+          <div class="child-item">
+            <div class="child-item-top">
+              <span>${t.label}: ${pheno}</span>
+              <span class="mono">${pair}</span>
+            </div>
+            <div class="allele-origin">
+              <span class="tag-p1">${a1}</span> from P1 + <span class="tag-p2">${a2}</span> from P2
+            </div>
+          </div>
+        `);
+      });
+
+      document.getElementById('cface').innerHTML = renderFaceSVG(childGeno);
+      document.getElementById('cinfo').innerHTML = cardsHTML.join('');
+
+      if (countsTowardGoal) {
+        state.s3Children += 1;
+        checkStation3();
+      }
+    }
+
+    /* =====================================================================
+       INITIALIZE
+       ===================================================================== */
+    setMode('light');
+    resetSim(false);
+    animLoop();
+    renderAlleleControls();
+    updateParentFaces();
+    generateChild(false);
+  </script>
+</body>
+</html>
