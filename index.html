@@ -20,6 +20,13 @@
       --p2: #9f1d54;
     }
 
+    /* Language switcher */
+    .lang-bar {
+      margin-bottom: 18px;
+      display: flex;
+      gap: 8px;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -611,6 +618,11 @@
 </head>
 <body>
 
+  <div class="lang-bar" aria-label="Language selection">
+    <button type="button" id="btnLangEn">English</button>
+    <button type="button" id="btnLangEs">Español</button>
+  </div>
+
   <main>
     <!-- OPENING -->
     <header class="intro">
@@ -818,6 +830,41 @@
       </div>
     </section>
   </main>
+
+  <script>
+    const i18n = {
+      en: {
+        title: "How Does Nature Make Colors and Patterns?",
+        s1Title: "1. Why does mixing colors give brown?",
+        s2Title: "2. How does a leopard get its spots?",
+        s3Title: "3. Why do kids look like their parents?"
+      },
+      es: {
+        title: "¿Cómo crea la naturaleza los colores y patrones?",
+        s1Title: "1. ¿Por qué al mezclar colores sale marrón?",
+        s2Title: "2. ¿Cómo consigue sus manchas un leopardo?",
+        s3Title: "3. ¿Por qué los hijos se parecen a sus padres?"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const dict = i18n[lang] || i18n.en;
+      document.documentElement.lang = lang;
+      const h1 = document.querySelector("header.intro h1");
+      const s1 = document.querySelector("#station-1 .station-head h2");
+      const s2 = document.querySelector("#station-2 .station-head h2");
+      const s3 = document.querySelector("#station-3 .station-head h2");
+
+      if (h1) h1.textContent = dict.title;
+      if (s1) s1.textContent = dict.s1Title;
+      if (s2) s2.textContent = dict.s2Title;
+      if (s3) s3.textContent = dict.s3Title;
+    }
+
+    document.getElementById("btnLangEn")?.addEventListener("click", () => applyLanguage("en"));
+    document.getElementById("btnLangEs")?.addEventListener("click", () => applyLanguage("es"));
+
+  </script>
 
   <script>
     /* =====================================================================
@@ -1274,3 +1321,5 @@
   </script>
 </body>
 </html>
+
+affaffafaf
